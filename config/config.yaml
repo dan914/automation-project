@@ -73,3 +73,5 @@ schedules:
     timeout_seconds: 30
     enabled: false
 
+tools:
+  twitchdownloader_cli: "../TwitchDownloader/TwitchDownloaderCLI/bin/Release/net6.0/osx-arm64/publish/TwitchDownloaderCLI"

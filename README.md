@@ -6,6 +6,15 @@ Designed to run **without official platform APIs**, relying on public third‑pa
 - YouTube chat (VOD/live/replay): `chat-downloader`  
 - Twitch chat (VOD): `TwitchDownloaderCLI` (or `chat-downloader`)
 
+### Tooling quick reference
+
+- `yt-dlp` ships in `requirements.txt`; install it with `pip install -r requirements.txt` inside the project virtualenv.
+- TwitchDownloaderCLI is built from `lay295/TwitchDownloader` using `dotnet publish`. The compiled binary lives at
+  `../TwitchDownloader/TwitchDownloaderCLI/bin/Release/net6.0/osx-arm64/publish/TwitchDownloaderCLI`
+  and is referenced in `config/config.yaml` under `tools.twitchdownloader_cli`.
+- Run the CLI without installing additional runtimes by invoking `DOTNET_ROLL_FORWARD=Major dotnet .../TwitchDownloaderCLI.dll` or symlink the
+  publish directory into your `PATH`.
+
 > ⚠️ Respect platform terms and applicable law. This project is provided for private research. Configure rate limits and PII masking in `config/config.yaml`.
 
 ## Quickstart
@@ -50,4 +59,3 @@ python -m aivtuber.cli report --stats-dir stats --out-html stats/report.html
 - Global dedup & QA reports: `python -m aivtuber.cli dedup-global`, `qa-flag`, `qa-lyrics`, `report-balance`
 - Sampling analytics: `python -m aivtuber.cli underrep-analyze`, `adaptive-caps`
 - Q↔A packaging & training templates: `python -m aivtuber.cli qna-package`, scripts under `train/`
-
